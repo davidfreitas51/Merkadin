@@ -17,7 +17,7 @@ public class MainMenu()
         while (true)
         {
             PrintLogo();
-            
+
             var option = AnsiConsole.Prompt(
                 new SelectionPrompt<IMenuOption>()
                     .Title("O que deseja fazer?")
@@ -30,19 +30,33 @@ public class MainMenu()
 
     private void PrintLogo()
     {
-        Console.WriteLine(@"          ____");
-        Console.WriteLine(@"        ,'  , `.                        ,-.");
-        Console.WriteLine(@"      ,-+-,.' _ |                    ,--/ /|                 ,---,  ,--,");
-        Console.WriteLine(@"   ,-+-. ;   , ||           __  ,-.,--. :/ |               ,---.'|,--.'|         ,---,");
-        Console.WriteLine(@" ,--.'|'   |  ;|         ,' ,'/ /|:  : ' /                |   | :|  |,      ,-+-. /  |");
-        Console.WriteLine(@"|   |  ,', |  ':  ,---.  '  | |' ||  '  /    ,--.--.      |   | |`--'_     ,--.'|'   |");
-        Console.WriteLine(@"|   | /  | |  || /     \ |  |   ,''  |  :   /       \   ,--.__| |,' ,'|   |   |  ,""' |");
-        Console.WriteLine(@"'   | :  | :  |,/    /  |'  :  /  |  |   \ .--.  .-. | /   ,'   |'  | |   |   | /  | |");
-        Console.WriteLine(@";   . |  ; |--'.    ' / ||  | '   '  : |. \ \__\/: . ..   '  /  ||  | :   |   | |  | |");
-        Console.WriteLine(@"|   : |  | ,   '   ;   /|;  : |   |  | ' \ \,"".--.; |'   ; |:  |'  : |__ |   | |  |/");
-        Console.WriteLine(@"|   : '  |/    '   |  / ||  , ;   '  : |--'/  /  ,.  ||   | '/  '|  | '.'||   | |--'");
-        Console.WriteLine(@";   | |`-'     |   :    | ---'    ;  |,'  ;  :   .'   \   :    :|;  :    ;|   |/");
-        Console.WriteLine(@"|   ;/          \   \  /          '--'    |  ,     .-./\   \  /  |  ,   / '---'");
-        Console.WriteLine(@"'---'            `----'                    `--`---'     `----'    ---`-'");
+
+        var banner = """
+     /$$      /$$                     /$$                       /$$ /$$
+    | $$$    /$$$                    | $$                      | $$|__/
+    | $$$$  /$$$$  /$$$$$$   /$$$$$$ | $$   /$$  /$$$$$$   /$$$$$$$ /$$ /$$$$$$$
+    | $$ $$/$$ $$ /$$__  $$ /$$__  $$| $$  /$$/ |____  $$ /$$__  $$| $$| $$__  $$
+    | $$  $$$| $$| $$$$$$$$| $$  \__/| $$$$$$/   /$$$$$$$| $$  | $$| $$| $$  \ $$
+    | $$\  $ | $$| $$_____/| $$      | $$_  $$  /$$__  $$| $$  | $$| $$| $$  | $$
+    | $$ \/  | $$|  $$$$$$$| $$      | $$ \  $$|  $$$$$$$|  $$$$$$$| $$| $$  | $$
+    |__/     |__/ \_______/|__/      |__/  \__/ \_______/ \_______/|__/|__/  |__/
+    """;
+
+
+        var panel = new Panel(
+            new Markup($"[green]{Markup.Escape(banner)}[/]")
+        )
+        {
+            Border = BoxBorder.Rounded,
+            BorderStyle = new Style(Color.Red),
+            Padding = new Padding(2, 1),
+            Expand = false,
+        };
+
+        panel.BorderColor(Color.Red);
+
+        AnsiConsole.Write(
+            Align.Center(panel)
+        );
     }
 }
